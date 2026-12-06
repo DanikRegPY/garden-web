@@ -258,7 +258,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 8px 9px;
 }
 
 .footer-inner a {
@@ -302,3 +302,65 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+
+/* ---------- Юридические страницы (Impressum / Datenschutz) ---------- */
+.legal {
+  max-width: 800px;      /* узкая колонка — читать легче, чем на всю ширину */
+  margin: 0 auto;
+}
+
+.legal h1 {
+  font-size: 2rem;
+  margin-bottom: 32px;
+  color: var(--green);
+}
+
+.legal h2 {
+  font-size: 1.4rem;
+  margin-top: 40px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cream);
+  color: var(--green);
+}
+
+.legal h3 {
+  font-size: 1.15rem;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.legal h4 {
+  font-size: 1rem;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.legal p {
+  margin: 0 0 16px;
+  line-height: 1.7;       /* больше воздуха между строками — легче читать */
+}
+
+.legal ul {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.legal li {
+  margin-bottom: 8px;
+}
+
+.legal a {
+  color: var(--green);
+  word-break: break-word;   /* длинные ссылки не вылезают за экран */
+}
+
+/* На мобилке — чуть меньше отступы сверху */
+@media (max-width: 768px) {
+  .legal h1 { font-size: 1.6rem; }
+  .legal h2 { font-size: 1.2rem; margin-top: 32px; }
+}
+
