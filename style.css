@@ -1,0 +1,304 @@
+/* ---------- Переменные ---------- */
+:root {
+  --green: #2E5A27;
+  --green-dark: #234520;
+  --cream: #F4F6F4;
+  --text: #1E1E1E;
+}
+
+/* ---------- Базовое ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: #ffffff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 { font-size: 2rem; margin: 0 0 16px; }
+h2 { font-size: 1.6rem; margin: 0 0 24px; color: var(--green); }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+
+section {
+  padding: 48px 0;
+}
+
+.alt {
+  background-color: var(--cream);
+}
+
+/* Центрирует содержимое и ограничивает ширину */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dde3dd;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  font-weight: bold;
+  color: var(--green);
+  text-decoration: none;
+}
+
+/* ---------- Кнопки ---------- */
+.button {
+  display: inline-block;
+  padding: 14px 22px;
+  background-color: var(--green);
+  color: #ffffff;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.button:hover {
+  background-color: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.button-outline {
+  background-color: transparent;
+  color: var(--green);
+}
+
+.button-outline:hover {
+  background-color: var(--green);
+  color: #ffffff;
+}
+
+.button-small {
+  padding: 8px 16px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Hero ---------- */
+.hero-inner {
+  display: grid;
+  gap: 32px;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+ 
+/* ---------- Карточки услуг ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-top: 4px solid var(--green);
+  border-radius: 8px;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* ---------- Преимущества ---------- */
+.benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.benefits li {
+  padding: 10px 0 10px 32px;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.benefits li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: bold;
+}
+
+/* ---------- Секция(отзывы) ---------- */
+.reviews {
+  display: grid;
+  gap: 16px;
+  
+}
+
+.review {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid var(--green);
+}
+
+.review-stars {
+  color: #f5a623;
+}
+
+.review-author {
+  font-style: italic;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ---------- Галерея(контейнер только сетка) ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- фото(Карточка — только hover + caption) ---------- */
+.photo {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s ease;
+}
+
+.photo:hover img {
+  filter: brightness(0.5) blur(2px);
+}
+
+.photo::after {
+  content: attr(data-caption);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.photo:hover::after {
+  opacity: 1;
+}
+
+
+
+/* ---------- Подвал ---------- */
+footer {
+  background-color: var(--green-dark);
+  color: #ffffff;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+}
+
+.footer-inner a {
+  color: #ffffff;
+}
+
+.footer-inner p {
+  width: 100%;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Планшет (от 768px) ---------- */
+@media (min-width: 768px) {
+  h1 { font-size: 2.75rem; }
+  h2 { font-size: 2rem; }
+
+  section { padding: 72px 0; }
+
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .reviews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
